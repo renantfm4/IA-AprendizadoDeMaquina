@@ -1,0 +1,36 @@
+======================================================================
+RELATÓRIO DE RESULTADOS - PROJETO 2: APRENDIZADO NÃO SUPERVISIONADO
+======================================================================
+
+=== Base: 200 clientes, 3 atributos (Repositório Público (Mall_Customers.csv)) ===
+  Idade                       : média=38.9 | desvio=13.9 | min=18 | max=70
+  Renda Anual (k$)            : média=60.6 | desvio=26.2 | min=15 | max=137
+  Pontuação de Gastos (1-100) : média=50.2 | desvio=25.8 | min=1 | max=99
+
+=== Experimento 1: seleção de k (K-Means, k=2..10) ===
+k=2  | Inércia (WCSS)= 389.39 | Silhueta=0.3355
+k=3  | Inércia (WCSS)= 295.21 | Silhueta=0.3578
+k=4  | Inércia (WCSS)= 205.23 | Silhueta=0.4040
+k=5  | Inércia (WCSS)= 168.25 | Silhueta=0.4166
+k=6  | Inércia (WCSS)= 133.87 | Silhueta=0.4274
+k=7  | Inércia (WCSS)= 117.01 | Silhueta=0.4172
+k=8  | Inércia (WCSS)= 103.83 | Silhueta=0.4087
+k=9  | Inércia (WCSS)=  92.35 | Silhueta=0.4201
+k=10 | Inércia (WCSS)=  81.99 | Silhueta=0.3973
+Melhor k pelo índice de Silhueta: k=6 (Silhueta=0.4274)
+
+=== Experimento 2: comparação entre 4 paradigmas (k=6) ===
+K-Means              grupos=6 (ruído= 0) | Silhueta=0.4274 | CH= 135.1 | DB=0.8277 | 176.55 ms
+Hierárquico (Ward)   grupos=6 (ruído= 0) | Silhueta=0.4201 | CH= 128.0 | DB=0.8521 | 273.71 ms
+GMM (Gaussiano)      grupos=6 (ruído= 0) | Silhueta=0.3767 | CH= 107.6 | DB=0.8713 | 426.73 ms
+DBSCAN (eps=0.55)    grupos=4 (ruído=39) | Silhueta=0.2336 | CH=  37.1 | DB=0.9697 | 10.98 ms
+
+Variância explicada pelo PCA (2 componentes): PC1=44.3%, PC2=33.3% (Total=77.6%)
+
+=== Experimento 3: perfilamento dos grupos (K-Means) ===
+Grupo 0 (n=33, 16.5%): Idade=41.9 anos | Renda= 88.9 k$ | Gasto=17.0/100
+Grupo 1 (n=45, 22.5%): Idade=56.3 anos | Renda= 54.3 k$ | Gasto=49.1/100
+Grupo 2 (n=24, 12.0%): Idade=25.2 anos | Renda= 25.8 k$ | Gasto=76.9/100
+Grupo 3 (n=39, 19.5%): Idade=32.7 anos | Renda= 86.5 k$ | Gasto=82.1/100
+Grupo 4 (n=38, 19.0%): Idade=26.7 anos | Renda= 57.6 k$ | Gasto=47.8/100
+Grupo 5 (n=21, 10.5%): Idade=45.5 anos | Renda= 26.3 k$ | Gasto=19.4/100

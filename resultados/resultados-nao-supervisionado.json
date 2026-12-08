@@ -1,0 +1,152 @@
+{
+  "base": {
+    "origem": "Repositório Público (Mall_Customers.csv)",
+    "amostras": 200,
+    "atributos": [
+      "Idade",
+      "Renda Anual (k$)",
+      "Pontuação de Gastos (1-100)"
+    ],
+    "estatisticas": {
+      "Idade": {
+        "media": 38.85,
+        "desvio": 13.934041050606963,
+        "min": 18.0,
+        "max": 70.0
+      },
+      "Renda Anual (k$)": {
+        "media": 60.56,
+        "desvio": 26.19897707926781,
+        "min": 15.0,
+        "max": 137.0
+      },
+      "Pontuação de Gastos (1-100)": {
+        "media": 50.2,
+        "desvio": 25.7588819633151,
+        "min": 1.0,
+        "max": 99.0
+      }
+    }
+  },
+  "selecao_k": {
+    "2": {
+      "inercia": 389.3861889564371,
+      "silhueta": 0.3354719289400458
+    },
+    "3": {
+      "inercia": 295.21224615554877,
+      "silhueta": 0.35779338871027205
+    },
+    "4": {
+      "inercia": 205.22514747675922,
+      "silhueta": 0.4039582785148566
+    },
+    "5": {
+      "inercia": 168.24758017556834,
+      "silhueta": 0.41664341513732767
+    },
+    "6": {
+      "inercia": 133.86833362685582,
+      "silhueta": 0.42742814991580175
+    },
+    "7": {
+      "inercia": 117.0115545588981,
+      "silhueta": 0.4172318949549161
+    },
+    "8": {
+      "inercia": 103.82857758796288,
+      "silhueta": 0.4086811760366162
+    },
+    "9": {
+      "inercia": 92.3494576711305,
+      "silhueta": 0.4200735068174298
+    },
+    "10": {
+      "inercia": 81.98705228228928,
+      "silhueta": 0.39728404472961004
+    }
+  },
+  "k_otimo": 6,
+  "comparacao": {
+    "K-Means": {
+      "grupos": 6,
+      "ruido": 0,
+      "silhueta": 0.42742814991580175,
+      "calinski": 135.10221697157,
+      "davies": 0.8277427938879606,
+      "tempo_ms": 176.54820019379258
+    },
+    "Hierárquico (Ward)": {
+      "grupos": 6,
+      "ruido": 0,
+      "silhueta": 0.42011695587895803,
+      "calinski": 127.9864543395689,
+      "davies": 0.8521020845733146,
+      "tempo_ms": 273.7066000699997
+    },
+    "GMM (Gaussiano)": {
+      "grupos": 6,
+      "ruido": 0,
+      "silhueta": 0.3766841078351589,
+      "calinski": 107.59086102117574,
+      "davies": 0.8712865848500657,
+      "tempo_ms": 426.7294998280704
+    },
+    "DBSCAN (eps=0.55)": {
+      "grupos": 4,
+      "ruido": 39,
+      "silhueta": 0.23360326200523676,
+      "calinski": 37.09127554793253,
+      "davies": 0.9696918093332789,
+      "tempo_ms": 10.976199992001057
+    }
+  },
+  "pca_variancia_pct": [
+    44.26616720824506,
+    33.308378461522395
+  ],
+  "perfis": {
+    "Grupo_0": {
+      "tamanho": 33,
+      "percentual": 16.5,
+      "idade_media": 41.93939393939394,
+      "renda_media": 88.93939393939394,
+      "gasto_medio": 16.96969696969697
+    },
+    "Grupo_1": {
+      "tamanho": 45,
+      "percentual": 22.5,
+      "idade_media": 56.333333333333336,
+      "renda_media": 54.266666666666666,
+      "gasto_medio": 49.06666666666667
+    },
+    "Grupo_2": {
+      "tamanho": 24,
+      "percentual": 12.0,
+      "idade_media": 25.25,
+      "renda_media": 25.833333333333332,
+      "gasto_medio": 76.91666666666667
+    },
+    "Grupo_3": {
+      "tamanho": 39,
+      "percentual": 19.5,
+      "idade_media": 32.69230769230769,
+      "renda_media": 86.53846153846153,
+      "gasto_medio": 82.12820512820512
+    },
+    "Grupo_4": {
+      "tamanho": 38,
+      "percentual": 19.0,
+      "idade_media": 26.68421052631579,
+      "renda_media": 57.578947368421055,
+      "gasto_medio": 47.78947368421053
+    },
+    "Grupo_5": {
+      "tamanho": 21,
+      "percentual": 10.5,
+      "idade_media": 45.523809523809526,
+      "renda_media": 26.285714285714285,
+      "gasto_medio": 19.38095238095238
+    }
+  }
+}

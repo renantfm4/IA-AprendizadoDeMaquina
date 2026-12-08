@@ -1,0 +1,69 @@
+======================================================================
+RELATÓRIO DE RESULTADOS - PROJETO 1: APRENDIZADO SUPERVISIONADO
+======================================================================
+
+=== Base: 569 amostras, 30 atributos ===
+Treino: 455 (170 malignos) | Teste: 114 (42 malignos)
+Referência (sempre 'benigno'): 62.64% de acurácia
+
+=== Experimento 1: comparação dos modelos ===
+KNN (k=5)            CV=96.48±2.13% | teste: acc=95.61% prec=97.44% rec=90.48% F1=93.83% AUC=0.9823 | 4.1 ms
+Naive Bayes          CV=93.85±2.68% | teste: acc=93.86% prec=100.00% rec=83.33% F1=90.91% AUC=0.9934 | 1.5 ms
+Regressão Logística  CV=97.47±1.44% | teste: acc=96.49% prec=97.50% rec=92.86% F1=95.12% AUC=0.9960 | 20.5 ms
+Árvore de Decisão    CV=91.92±2.99% | teste: acc=92.98% prec=90.48% rec=90.48% F1=90.48% AUC=0.9246 | 11.7 ms
+Random Forest        CV=95.55±2.10% | teste: acc=96.49% prec=100.00% rec=90.48% F1=95.00% AUC=0.9942 | 519.6 ms
+SVM (RBF)            CV=97.09±1.85% | teste: acc=97.37% prec=100.00% rec=92.86% F1=96.30% AUC=0.9947 | 25.7 ms
+Gradient Boosting    CV=95.60±2.11% | teste: acc=96.49% prec=100.00% rec=90.48% F1=95.00% AUC=0.9947 | 963.9 ms
+
+=== Experimento 2: ajuste de hiperparâmetros (GridSearchCV, 5 dobras) ===
+SVM (RBF)            melhores={'svc__C': 10, 'svc__gamma': 'scale'} (16 combinações) | CV=97.80±1.10% | teste: acc=97.37% rec=92.86% AUC=0.9927
+Random Forest        melhores={'max_depth': None, 'max_features': 0.5, 'n_estimators': 100} (18 combinações) | CV=95.33±2.55% | teste: acc=97.37% rec=92.86% AUC=0.9904
+Regressão Logística  melhores={'logisticregression__C': 1} (5 combinações) | CV=97.47±1.44% | teste: acc=96.49% rec=92.86% AUC=0.9960
+
+=== Experimento 3: efeito dos parâmetros (validação cruzada 5x4) ===
+-- KNN: número de vizinhos k --
+k=1   CV=95.05±2.37%
+k=3   CV=96.92±1.92%
+k=5   CV=96.48±2.13%
+k=7   CV=96.48±1.65%
+k=9   CV=96.32±1.88%
+k=11  CV=96.04±1.95%
+k=15  CV=95.77±2.12%
+k=21  CV=95.33±2.38%
+k=31  CV=95.38±2.54%
+k=51  CV=94.67±2.44%
+-- Árvore de Decisão: profundidade máxima --
+profundidade=1   treino=92.97% CV=90.22±3.26%
+profundidade=2   treino=95.38% CV=92.20±2.35%
+profundidade=3   treino=96.70% CV=92.09±2.86%
+profundidade=4   treino=98.24% CV=92.20±3.18%
+profundidade=5   treino=98.68% CV=91.76±3.29%
+profundidade=6   treino=99.34% CV=92.09±3.04%
+profundidade=8   treino=100.00% CV=91.81±3.14%
+profundidade=10  treino=100.00% CV=91.92±2.99%
+profundidade=15  treino=100.00% CV=91.92±2.99%
+-- SVM (RBF): parâmetro de regularização C --
+C=0.01    CV=62.64±0.00%
+C=0.1     CV=94.07±2.77%
+C=1       CV=97.09±1.85%
+C=10      CV=97.80±1.10%
+C=100     CV=96.43±1.66%
+C=1000    CV=96.43±1.66%
+-- Random Forest: número de árvores --
+árvores=1    CV=92.31±2.43%
+árvores=5    CV=94.29±2.66%
+árvores=10   CV=94.95±2.85%
+árvores=25   CV=95.66±2.29%
+árvores=50   CV=95.66±2.54%
+árvores=100  CV=95.66±2.34%
+árvores=200  CV=95.55±2.10%
+árvores=400  CV=95.44±2.06%
+-- Efeito da padronização dos atributos --
+KNN (k=5)            sem=93.13±2.48% | com=96.48±2.13% | ganho=+3.35 p.p.
+SVM (RBF)            sem=91.21±2.93% | com=97.09±1.85% | ganho=+5.88 p.p.
+Regressão Logística  sem=95.33±2.14% | com=97.47±1.44% | ganho=+2.14 p.p.
+Random Forest        sem=95.55±2.10% | com=95.55±2.10% | ganho=+0.00 p.p.
+
+=== Experimento 4: melhor modelo pela validação cruzada: SVM (RBF) (ajustado) (CV=97.80%) ===
+Matriz de confusão no teste: VN=72 FP=0 FN=3 VP=39
+Atributos mais importantes (Random Forest): worst perimeter (14.3%), worst area (14.2%), worst concave points (11.3%), mean concave points (8.9%), worst radius (8.3%), mean radius (6.1%), mean perimeter (5.3%), mean area (4.4%)

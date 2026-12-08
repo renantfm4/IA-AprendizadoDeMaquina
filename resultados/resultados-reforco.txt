@@ -1,0 +1,33 @@
+======================================================================
+RELATÓRIO DE RESULTADOS - PROJETO 3: APRENDIZADO POR REFORÇO
+======================================================================
+
+=== Ambiente: FrozenLake 6x6 Estocástico (80% ação / 20% deslize) ===
+Estados: 36 | Ações: 4 | Buracos: 5
+
+=== Experimento 1: comparação entre agentes (3.000 episódios) ===
+Aleatório                | Treino(últ.500)=  0.6% | Teste(500 ep): Sucesso=  0.0% Rec=-1.000 Passos= 0.0 | 6118.9 ms
+SARSA (On-Policy)        | Treino(últ.500)= 85.2% | Teste(500 ep): Sucesso= 98.0% Rec=+0.625 Passos=34.7 | 5708.2 ms
+Q-Learning (Off-Policy)  | Treino(últ.500)= 85.0% | Teste(500 ep): Sucesso= 88.2% Rec=+0.528 Passos=25.2 | 6443.0 ms
+
+=== Experimento 2: efeito de alpha (taxa aprendizado) e gamma (desconto) ===
+-- Q-Learning: variação de alpha (gamma=0.98) --
+alpha=0.02  | Sucesso teste= 88.0% | Recompensa=+0.525
+alpha=0.05  | Sucesso teste= 95.0% | Recompensa=+0.574
+alpha=0.15  | Sucesso teste= 88.2% | Recompensa=+0.528
+alpha=0.30  | Sucesso teste= 98.0% | Recompensa=+0.623
+alpha=0.60  | Sucesso teste= 97.4% | Recompensa=+0.613
+-- Q-Learning: variação de gamma (alpha=0.15) --
+gamma=0.70  | Sucesso teste= 88.0% | Recompensa=+0.525
+gamma=0.85  | Sucesso teste= 88.4% | Recompensa=+0.323
+gamma=0.92  | Sucesso teste= 86.4% | Recompensa=+0.490
+gamma=0.96  | Sucesso teste= 85.0% | Recompensa=+0.494
+gamma=0.99  | Sucesso teste= 83.2% | Recompensa=+0.374
+
+=== Experimento 3: política aprendida (SARSA (On-Policy)) ===
+  →    →    ↑    →    →    ↓  
+  ↑    ←   [H]   →    →    ↓  
+  ↑    ↑    ↓   [H]   →    ↓  
+  ↓   [H]   →    →    ↑    ↓  
+  ↓    ←   [H]   ↓   [H]   →  
+  →    ↓    →    →    →   [G] 

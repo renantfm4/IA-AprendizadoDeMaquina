@@ -1,0 +1,41 @@
+======================================================================
+RELATÓRIO DE RESULTADOS - PROJETO 4: DEEP LEARNING
+======================================================================
+
+=== Base: MNIST 28x28 (Repositório Público) (28x28 = 784 pixels, 10 classes) ===
+Treino: 10500 | Validação: 2250 | Teste: 2250
+
+=== Experimento 1: Baseline Rasa (MLP 1 camada) ===
+MLP Rasa (64 neurônios) | Teste: Acurácia=94.36% | F1-Macro=94.30% | Tempo=4.67s
+
+=== Experimento 2: Treinamento da Arquitetura Deep Learning ===
+Época 01/10 | Perda treino=1.0820 val=0.4019 | Acc treino=67.28% val=87.02%
+Época 02/10 | Perda treino=0.3379 val=0.2437 | Acc treino=89.20% val=92.76%
+Época 03/10 | Perda treino=0.2294 val=0.1703 | Acc treino=92.98% val=94.80%
+Época 04/10 | Perda treino=0.1677 val=0.1432 | Acc treino=94.60% val=95.96%
+Época 05/10 | Perda treino=0.1312 val=0.1371 | Acc treino=95.94% val=96.04%
+Época 06/10 | Perda treino=0.1080 val=0.1210 | Acc treino=96.62% val=96.58%
+Época 07/10 | Perda treino=0.0925 val=0.1078 | Acc treino=97.11% val=96.98%
+Época 08/10 | Perda treino=0.0829 val=0.1056 | Acc treino=97.37% val=96.93%
+Época 09/10 | Perda treino=0.0768 val=0.1027 | Acc treino=97.52% val=96.84%
+Época 10/10 | Perda treino=0.0770 val=0.0941 | Acc treino=97.63% val=97.56%
+
+Resultado Final (CNN LeNet-5 Moderna (PyTorch - cpu)):
+  Parâmetros treináveis: 206,922
+  Acurácia no Teste: 97.91% (ganho de +3.56 p.p. sobre a rede rasa)
+  F1-Score Macro:    97.93%
+  Tempo de treino:   50.45 s
+
+=== Experimento 3: métricas por dígito no conjunto de teste ===
+Dígito 0: Precisão=100.00% | Recall=97.30% | F1=98.63%
+Dígito 1: Precisão=97.63% | Recall=97.63% | F1=97.63%
+Dígito 2: Precisão=96.10% | Recall=99.11% | F1=97.58%
+Dígito 3: Precisão=96.92% | Recall=95.65% | F1=96.28%
+Dígito 4: Precisão=99.07% | Recall=97.26% | F1=98.16%
+Dígito 5: Precisão=99.01% | Recall=99.01% | F1=99.01%
+Dígito 6: Precisão=99.09% | Recall=98.19% | F1=98.64%
+Dígito 7: Precisão=98.32% | Recall=99.57% | F1=98.94%
+Dígito 8: Precisão=95.98% | Recall=98.17% | F1=97.07%
+Dígito 9: Precisão=97.32% | Recall=97.32% | F1=97.32%
+
+Total de erros no conjunto de teste: 47 de 2250 amostras.

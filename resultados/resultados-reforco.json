@@ -1,0 +1,170 @@
+{
+  "ambiente": {
+    "grade": "6x6",
+    "estados": 36,
+    "acoes": 4,
+    "escorregadio": true,
+    "mapa": [
+      "SFFFFF",
+      "FFHFFF",
+      "FFFHFF",
+      "FHFFFF",
+      "FFHFHF",
+      "FFFFFG"
+    ]
+  },
+  "comparacao": {
+    "Aleatório": {
+      "taxa_sucesso_pct": 0.0,
+      "recompensa_media": -1.0000000000000004,
+      "recompensa_desvio": 2.220446049250313e-16,
+      "passos_medios_sucesso": null,
+      "tempo_treino_ms": 6118.945599999279,
+      "sucesso_ultimos_500_treino_pct": 0.6
+    },
+    "SARSA (On-Policy)": {
+      "taxa_sucesso_pct": 98.0,
+      "recompensa_media": 0.6247999999999998,
+      "recompensa_desvio": 0.3141817308501563,
+      "passos_medios_sucesso": 34.748979591836736,
+      "tempo_treino_ms": 5708.154099993408,
+      "sucesso_ultimos_500_treino_pct": 85.2
+    },
+    "Q-Learning (Off-Policy)": {
+      "taxa_sucesso_pct": 88.2,
+      "recompensa_media": 0.52798,
+      "recompensa_desvio": 0.6420630184023994,
+      "passos_medios_sucesso": 25.17233560090703,
+      "tempo_treino_ms": 6443.018699996173,
+      "sucesso_ultimos_500_treino_pct": 85.0
+    }
+  },
+  "hiperparametros": {
+    "alpha": {
+      "0.02": {
+        "taxa_sucesso_pct": 88.0,
+        "recompensa_media": 0.5253199999999999,
+        "recompensa_desvio": 0.6481192001476271,
+        "passos_medios_sucesso": 24.993181818181817
+      },
+      "0.05": {
+        "taxa_sucesso_pct": 95.0,
+        "recompensa_media": 0.5744599999999999,
+        "recompensa_desvio": 0.45092738705915836,
+        "passos_medios_sucesso": 33.92631578947368
+      },
+      "0.15": {
+        "taxa_sucesso_pct": 88.2,
+        "recompensa_media": 0.52798,
+        "recompensa_desvio": 0.6420630184023994,
+        "passos_medios_sucesso": 25.17233560090703
+      },
+      "0.3": {
+        "taxa_sucesso_pct": 98.0,
+        "recompensa_media": 0.6234599999999998,
+        "recompensa_desvio": 0.31380348691498006,
+        "passos_medios_sucesso": 34.885714285714286
+      },
+      "0.6": {
+        "taxa_sucesso_pct": 97.4,
+        "recompensa_media": 0.61252,
+        "recompensa_desvio": 0.327511907569786,
+        "passos_medios_sucesso": 35.158110882956876
+      }
+    },
+    "gamma": {
+      "0.7": {
+        "taxa_sucesso_pct": 88.0,
+        "recompensa_media": 0.52484,
+        "recompensa_desvio": 0.6483407856983856,
+        "passos_medios_sucesso": 25.025
+      },
+      "0.85": {
+        "taxa_sucesso_pct": 88.4,
+        "recompensa_media": 0.32279999999999975,
+        "recompensa_desvio": 0.5346353523664519,
+        "passos_medios_sucesso": 50.73981900452489
+      },
+      "0.92": {
+        "taxa_sucesso_pct": 86.4,
+        "recompensa_media": 0.49039999999999995,
+        "recompensa_desvio": 0.680845826894753,
+        "passos_medios_sucesso": 25.42824074074074
+      },
+      "0.96": {
+        "taxa_sucesso_pct": 85.0,
+        "recompensa_media": 0.4936199999999999,
+        "recompensa_desvio": 0.6533078107599817,
+        "passos_medios_sucesso": 24.60235294117647
+      },
+      "0.99": {
+        "taxa_sucesso_pct": 83.2,
+        "recompensa_media": 0.3744799999999999,
+        "recompensa_desvio": 0.6496974138781838,
+        "passos_medios_sucesso": 35.12980769230769
+      }
+    }
+  },
+  "melhor_politica": {
+    "agente": "SARSA (On-Policy)",
+    "taxa_sucesso_pct": 98.0,
+    "mapa_setas": [
+      "  →    →    ↑    →    →    ↓  ",
+      "  ↑    ←   [H]   →    →    ↓  ",
+      "  ↑    ↑    ↓   [H]   →    ↓  ",
+      "  ↓   [H]   →    →    ↑    ↓  ",
+      "  ↓    ←   [H]   ↓   [H]   →  ",
+      "  →    ↓    →    →    →   [G] "
+    ],
+    "valores_estado_V": [
+      [
+        0.255,
+        0.191,
+        0.126,
+        0.43,
+        0.486,
+        0.518
+      ],
+      [
+        0.196,
+        0.19,
+        0.0,
+        0.329,
+        0.527,
+        0.581
+      ],
+      [
+        -0.217,
+        -0.134,
+        -0.46,
+        0.0,
+        0.554,
+        0.621
+      ],
+      [
+        -0.493,
+        0.0,
+        -0.19,
+        0.162,
+        0.492,
+        0.535
+      ],
+      [
+        -0.4,
+        -0.479,
+        0.0,
+        -0.006,
+        0.0,
+        0.558
+      ],
+      [
+        -0.327,
+        -0.304,
+        -0.186,
+        0.334,
+        0.831,
+        0.0
+      ]
+    ]
+  }
+}
